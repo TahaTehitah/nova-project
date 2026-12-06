@@ -1,0 +1,3 @@
+# Same line endings (LF) for everyone, on Windows, macOS and Linux.
+# This avoids noisy diffs and fake conflicts.
+* text=auto eol=lf

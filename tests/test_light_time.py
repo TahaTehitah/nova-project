@@ -1,7 +1,5 @@
 import pytest
 
-pytestmark = pytest.mark.skip(reason="TODO: delete this line when you start your ticket")
-
 
 def test_earth_to_moon(client):
     response = client.get("/api/light-time?km=384400")

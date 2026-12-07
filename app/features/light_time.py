@@ -20,5 +20,23 @@ bp = Blueprint("light_time", __name__)
 
 @bp.get("/api/light-time")
 def light_time():
-    # TODO: implement this endpoint, then delete this comment
-    return jsonify(error="not implemented"), 501
+    raw = request.args.get("km")
+
+    # km manquant
+    if raw is None:
+        return jsonify(error="missing km"), 400
+
+    # km non numérique
+    try:
+        km = float(raw)
+    except ValueError:
+        return jsonify(error="non-numeric km"), 400
+
+    # km négatif
+    if km < 0:
+        return jsonify(error="negative km"), 400
+
+    seconds = round(km / SPEED_OF_LIGHT_KM_S, 2)
+    minutes = round(km / SPEED_OF_LIGHT_KM_S / 60, 2)
+
+    return jsonify(km=km, seconds=seconds, minutes=minutes)
